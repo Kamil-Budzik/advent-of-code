@@ -84,7 +84,7 @@ int countAdjacentElements(int row, int col)
         int newRow = row + dir.row;
         int newCol = col + dir.col;
 
-        if (newRow < 0 || newCol < 0 || newRow >= grid[0].Length || newCol >= grid.Count) continue;
+        if (newRow < 0 || newCol < 0 || newCol >= grid[0].Length || newRow >= grid.Count) continue;
 
         if (grid[newRow][newCol] == rollOfPaper)
         {
