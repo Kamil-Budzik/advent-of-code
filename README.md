@@ -1,9 +1,9 @@
 # Advent README 
 
 ## Description
-I’m doing Advent of Code for fun this year, solving one challenge each day while also trying a new tea every day (I have "tea advent calendar"!). I'm using this as a way to learn new programming languages, explore various dev environments (currently using Neovim) and improve my problem-solving skills. Check out my stats below!
+I’m doing Advent of Code for fun, solving one challenge each day while also trying a new tea every day (I have "tea advent calendar"!). I'm using this as a way to learn new programming languages, explore various dev environments (currently using Neovim) and improve my problem-solving skills. Check out my stats below!
 
-### 2025 Results
+### 2025 Results - C#
 
 | Day | Part 1 | Part 2 |
 | :---: | :---: | :---: |
@@ -14,7 +14,7 @@ I’m doing Advent of Code for fun this year, solving one challenge each day whi
 | [Day 5](https://adventofcode.com/2025/day/5) |  |  |
 | [Day 6](https://adventofcode.com/2025/day/6) |  |  |
 
-### 2024 Results
+### 2024 Results - GO
 
 | Day | Part 1 | Part 2 |
 | :---: | :---: | :---: |
@@ -31,7 +31,7 @@ I’m doing Advent of Code for fun this year, solving one challenge each day whi
 | [Day 11](https://adventofcode.com/2024/day/11) | ⭐ |  |
 | [Day 12](https://adventofcode.com/2024/day/12) | ⭐ |  |
 
-### 2023 Results
+### 2023 Results - GO
 
 | Day | Part 1 | Part 2 |
 | :---: | :---: | :---: |
