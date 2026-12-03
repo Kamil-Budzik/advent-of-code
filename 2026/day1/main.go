@@ -31,41 +31,40 @@ func readFile() []int {
 	}
 
 	if scanner.Err() != nil {
-		fmt.Printf("error: %s\n", scanner.Err())
+		panic(scanner.Err())
 	}
 
 	return nums
 
 }
 
-// PART 1
-func part1() {
+func main() {
 	lines := readFile()
-
 	items := map[int]int{}
 
 	for _, num := range lines {
-		_, ok := items[num]
-
-		if ok {
-			items[num]++
-		} else {
-			items[num] = 1
-		}
+		items[num]++
 	}
 
+	// PART 1
 	mostCommonEntries := top3Entries(items)
-
-	total := 1
-
+	part1 := 1
 	for _, v := range mostCommonEntries {
-		fmt.Println("hmm", v.key)
-		total *= v.key
+		part1 *= v.key
+	}
+	fmt.Println("Part 1 answer ", part1)
+
+	// PART 2
+	leastCommonEntries := bottom3Entries(items)
+	part2 := 1
+	for _, v := range leastCommonEntries {
+		part2 *= v.key
 	}
 
-	fmt.Println("Part 1 answer ", total)
-
+	fmt.Println("Part 2 answer ", part2)
 }
+
+// HELPERS
 
 type entry struct {
 	key int
@@ -90,7 +89,6 @@ func top3Entries(m map[int]int) []entry {
 	return entries
 }
 
-// PART 2
 func bottom3Entries(m map[int]int) []entry {
 	entries := make([]entry, 0, len(m))
 
@@ -107,37 +105,4 @@ func bottom3Entries(m map[int]int) []entry {
 	}
 
 	return entries
-}
-
-func part2() {
-	lines := readFile()
-
-	items := map[int]int{}
-
-	for _, num := range lines {
-		_, ok := items[num]
-
-		if ok {
-			items[num]++
-		} else {
-			items[num] = 1
-		}
-	}
-
-	leastCommonEntries := bottom3Entries(items)
-
-	total := 1
-
-	for _, v := range leastCommonEntries {
-		fmt.Println("hmm", v.key)
-		total *= v.key
-	}
-
-	fmt.Println("Part 2 answer ", total)
-
-}
-
-func main() {
-	part1()
-	part2()
 }
