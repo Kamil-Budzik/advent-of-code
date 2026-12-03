@@ -38,6 +38,7 @@ func readFile() []int {
 
 }
 
+// PART 1
 func part1() {
 	lines := readFile()
 
@@ -89,6 +90,54 @@ func top3Entries(m map[int]int) []entry {
 	return entries
 }
 
+// PART 2
+func bottom3Entries(m map[int]int) []entry {
+	entries := make([]entry, 0, len(m))
+
+	for k, v := range m {
+		entries = append(entries, entry{key: k, val: v})
+	}
+
+	slices.SortFunc(entries, func(a, b entry) int {
+		return a.val - b.val
+	})
+
+	if len(entries) > 3 {
+		return entries[:3]
+	}
+
+	return entries
+}
+
+func part2() {
+	lines := readFile()
+
+	items := map[int]int{}
+
+	for _, num := range lines {
+		_, ok := items[num]
+
+		if ok {
+			items[num]++
+		} else {
+			items[num] = 1
+		}
+	}
+
+	leastCommonEntries := bottom3Entries(items)
+
+	total := 1
+
+	for _, v := range leastCommonEntries {
+		fmt.Println("hmm", v.key)
+		total *= v.key
+	}
+
+	fmt.Println("Part 2 answer ", total)
+
+}
+
 func main() {
 	part1()
+	part2()
 }
