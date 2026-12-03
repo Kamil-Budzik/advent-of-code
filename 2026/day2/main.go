@@ -7,7 +7,7 @@ import (
 )
 
 func readFile() []byte {
-	b, err := os.ReadFile("day2.txt")
+	b, err := os.ReadFile("day2.test.txt")
 	if err != nil {
 		panic(err)
 	}
@@ -39,13 +39,34 @@ func main() {
 
 	fmt.Println(calculateTheDistanceToNextColor('b', 'o'))
 
-	current := byte('r')
-	totalDistance := 0
-	for _, val := range input {
-		totalDistance += calculateTheDistanceToNextColor(current, val)
-		current = val
+	// PART 1
+	// current := byte('r')
+	// totalDistance := 0
+	// for _, val := range input {
+	// 	totalDistance += calculateTheDistanceToNextColor(current, val)
+	// 	current = val
+	// }
+	//
+	// fmt.Println("Part 1: ", totalDistance)
+
+	// PART 2
+	// current := byte('r')
+
+	appearances := countAppearances(input)
+
+	for k, v := range appearances {
+		fmt.Println(string(k), v)
 	}
 
-	fmt.Println("Part 1: ", totalDistance)
+}
 
+func countAppearances(input []byte) map[byte]int {
+
+	appearances := make(map[byte]int)
+
+	for _, v := range input {
+		appearances[v]++
+	}
+
+	return appearances
 }
