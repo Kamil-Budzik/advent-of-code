@@ -11,16 +11,45 @@ import (
 // 35 #
 // 46 .
 
-func main() {
-	input := readFile()
+type Grid = [][]byte
 
-	for _, line := range input {
-		fmt.Println(line)
+var grid Grid
+
+func main() {
+	grid = readFile()
+	totalSquares := 0
+
+	for x, line := range grid {
+		for y, r1 := range line {
+			if r1 == '#' {
+				for size := 1; size < 150; size++ {
+					if isOutOfBounds(x, y, size) {
+						break
+					}
+					r2 := grid[x][y+size]
+					r3 := grid[x+size][y]
+					r4 := grid[x+size][y+size]
+
+					if r1 == r2 && r1 == r3 && r1 == r4 {
+						fmt.Println("WE HAVE A SQUARE BRO")
+						totalSquares++
+					}
+
+				}
+
+			}
+		}
 	}
+
+	fmt.Println("Part 1: ", totalSquares)
 
 }
 
-func readFile() [][]byte {
+func isOutOfBounds(x, y, size int) bool {
+	return (x+size) >= len(grid) || (y+size) >= len(grid[0])
+}
+
+func readFile() Grid {
 	file, err := os.Open("day3.test.txt")
 	if err != nil {
 		panic(err)
