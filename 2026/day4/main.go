@@ -19,8 +19,10 @@ func getFewestPossibleInscrutions(line string) int {
 
 }
 
+var colors = "roygbv"
+
 func main() {
-	line := "rgbrgbrgbr"
+	line := "?rv"
 
 	fmt.Println(getFewestPossibleInscrutions(line))
 
