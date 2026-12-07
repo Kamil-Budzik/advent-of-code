@@ -10,33 +10,32 @@ import (
 func main() {
 	buttons := readFile("day5.test.txt")
 
-	results := make(map[int]bool)
-	results[0] = true
+	visited := make(map[int]bool)
+	visited[0] = true
+	queue := []int{0}
 
-	for _, b1 := range buttons {
-		v1 := apply(0, b1)
-		results[v1] = true
+	for len(queue) > 0 {
+		current := queue[0]
+		queue = queue[1:]
 
-		for _, b2 := range buttons {
-			v2 := apply(v1, b2)
-			results[v2] = true
+		for _, btn := range buttons {
+			next := apply(current, btn)
 
-			for _, b3 := range buttons {
-				v3 := apply(v2, b3)
-				results[v3] = true
+			if !visited[next] {
+				visited[next] = true
+				queue = append(queue, next)
 			}
 		}
 	}
 
 	sum := 0
-	for v := range results {
+	for v := range visited {
 		sum += v
 	}
 
-	fmt.Println("Part 1 answer", sum)
+	fmt.Println("answer:", sum)
 }
 
-// THIS IS PROBABLY THE MOST MESSY WAY TO DO THAT XD
 func apply(value int, ins string) int {
 	firstChar := ins[0]
 
@@ -45,7 +44,13 @@ func apply(value int, ins string) int {
 		if err != nil {
 			panic(err)
 		}
-		return value * multiplier
+		result := value * multiplier
+
+		if result > 9999 {
+			return value
+		}
+
+		return result
 	}
 
 	if firstChar == '/' {
@@ -68,11 +73,23 @@ func apply(value int, ins string) int {
 		if err != nil {
 			panic(err)
 		}
+
+		if result > 9999 {
+			return value
+		}
+
 		return result
 	}
 
 	if ins == "oct" {
-		return oct(value)
+
+		result := oct(value)
+
+		if result > 9999 {
+			return value
+		}
+
+		return result
 	}
 
 	if ins == "bksp" {
@@ -88,6 +105,7 @@ func apply(value int, ins string) int {
 		if err != nil {
 			panic(err)
 		}
+
 		return result
 	}
 
@@ -104,6 +122,11 @@ func apply(value int, ins string) int {
 	if err != nil {
 		panic(err)
 	}
+
+	if result > 9999 {
+		return value
+	}
+
 	return result
 }
 
