@@ -8,7 +8,7 @@ import (
 )
 
 func main() {
-	buttons := readFile("day5.txt")
+	buttons := readFile("day5.test.txt")
 
 	results := make(map[int]bool)
 	results[0] = true

@@ -24,6 +24,11 @@ var colors = "roygbv"
 func main() {
 	line := "?rv"
 
+	for _, c := range line {
+	curr:
+		""
+	}
+
 	fmt.Println(getFewestPossibleInscrutions(line))
 
 }
