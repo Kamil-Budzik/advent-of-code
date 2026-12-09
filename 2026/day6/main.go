@@ -28,7 +28,7 @@ func main() {
 }
 
 func readFile() Graph {
-	file, err := os.Open("day6.test.txt")
+	file, err := os.Open("day6.txt")
 	if err != nil {
 		panic(err)
 	}
