@@ -12,27 +12,19 @@ import (
 func main() {
 	graph := readFile()
 
-	graph.print()
-}
+	smallestValue := 10000
+	centerKey := -1
 
-type Graph map[int][]int
-
-func (g Graph) addEdge(a, b int) {
-	// Adding both ways, so a -> b and b -> a
-	g[a] = append(g[a], b)
-	g[b] = append(g[b], a)
-}
-
-// Debug helper
-func (g Graph) print() {
-	keys := make([]int, 0, len(g))
-	for k := range g {
-		keys = append(keys, k)
+	for v := range graph {
+		ecc := graph.findEccentricity(v)
+		if ecc < smallestValue {
+			smallestValue = ecc
+			centerKey = v
+		}
 	}
-	sort.Ints(keys)
-	for _, k := range keys {
-		fmt.Printf("%d: %v\n", k, g[k])
-	}
+
+	fmt.Println("cen:", centerKey, "ecc:", smallestValue)
+
 }
 
 func readFile() Graph {
@@ -70,4 +62,54 @@ func readFile() Graph {
 
 	return graph
 
+}
+
+// GRAPH LOGIC
+type Graph map[int][]int
+
+func (g Graph) addEdge(a, b int) {
+	// Adding both ways, so a -> b and b -> a
+	g[a] = append(g[a], b)
+	g[b] = append(g[b], a)
+}
+
+func (g Graph) findEccentricity(v int) int {
+	ecc := 0
+	for _, d := range g.bfs(v) {
+		if d > ecc {
+			ecc = d
+		}
+	}
+	return ecc
+}
+
+func (g Graph) bfs(start int) map[int]int {
+	dist := map[int]int{start: 0}
+	queue := []int{start}
+
+	for len(queue) > 0 {
+		v := queue[0]
+		queue = queue[1:]
+
+		for _, w := range g[v] {
+			if _, seen := dist[w]; seen {
+				continue
+			}
+			dist[w] = dist[v] + 1
+			queue = append(queue, w)
+		}
+	}
+	return dist
+}
+
+// Debug helper
+func (g Graph) print() {
+	keys := make([]int, 0, len(g))
+	for k := range g {
+		keys = append(keys, k)
+	}
+	sort.Ints(keys)
+	for _, k := range keys {
+		fmt.Printf("%d: %v\n", k, g[k])
+	}
 }
